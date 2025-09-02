@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./ceylon_backend
+    container_name: ceylon_backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./ceylon_backend/.env
+    restart: unless-stopped
+
+  frontend:
+    build: 
+      context: ./ceylon_frontend
+    container_name: ceylon_frontend
+    ports:
+      - "5173:80"
+    environment:
+      - VITE_API_URL=http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  admin:
+    build: 
+      context: ./ceylon_admin
+    container_name: ceylon_admin
+    ports:
+      - "5174:80"
+    environment:
+      - VITE_API_URL=http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+networks:
+  default:
+    driver: bridge

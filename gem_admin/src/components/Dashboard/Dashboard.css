@@ -1,0 +1,23 @@
+/* components/Dashboard/Dashboard.css */
+.dashboard {
+  min-height: 100vh;
+}
+
+.dashboard-content {
+  padding-top: 76px; /* Height of the navbar */
+  transition: all 0.3s;
+  min-height: calc(100vh - 64px);
+}
+
+.dashboard-main {
+  padding: 24px;
+  background-color: #f5f5f5;
+  min-height: calc(100vh - 64px - 48px); /* Subtract navbar and padding */
+}
+
+.dashboard-home {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
